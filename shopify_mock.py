@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parent
 ORDERS_FILE = ROOT / "orders.json"
 API_VERSION = "2026-10"
 ACCESS_TOKEN = os.environ.get("MOCK_SHOPIFY_ACCESS_TOKEN", "dev-shopify-token")
-HOST = os.environ.get("MOCK_SHOPIFY_HOST", "127.0.0.1")
-PORT = int(os.environ.get("MOCK_SHOPIFY_PORT", "8000"))
+HOST = os.environ.get("MOCK_SHOPIFY_HOST", "0.0.0.0")
+PORT = int(os.environ.get("PORT", os.environ.get("MOCK_SHOPIFY_PORT", "8000")))
 ORDERS_PATH = re.compile(r"^/admin/api/" + re.escape(API_VERSION) + r"/orders\.json$")
 
 
